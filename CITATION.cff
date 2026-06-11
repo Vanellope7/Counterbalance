@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use Counterbalance, please cite the accompanying IEEE VIS paper and this repository."
+title: "Counterbalance"
+authors:
+  - name: "Vanellope7"
+date-released: "2026-06-11"
+license: "MIT"
+repository-code: "https://github.com/Vanellope7/Counterbalance"

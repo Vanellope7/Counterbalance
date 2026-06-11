@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": "DP Declaration Color Configuration",
+    "lastUpdated": "2025-01-29",
+    "colorSystem": "hierarchical-semantic"
+  },
+  "semanticGroups": {
+    "privacy": {
+      "name": "隐私保护系列",
+      "description": "用户输入的隐私保护需求相关颜色",
+      "baseColor": "#8B0000",
+      "cssClass": "highlight-privacy",
+      "hierarchy": {
+        "main": {
+          "element": "privacy",
+          "displayName": "隐私保护需求",
+          "description": "用户输入的隐私保护设置",
+          "color": "#8B0000",
+          "hoverColor": "#660000",
+          "cssClass": "highlight-privacy",
+          "codeMirrorClass": "cm-highlight-privacy",
+          "fontColor": "white",
+          "level": "main"
+        },
+        "children": {
+          "target": {
+            "element": "target",
+            "displayName": "隐私保护目标群体",
+            "description": "用户输入的隐私保护目标群体",
+            "color": "#CD5C5C",
+            "hoverColor": "#B22222",
+            "cssClass": "highlight1",
+            "codeMirrorClass": "cm-highlight-key1",
+            "fontColor": "white",
+            "level": "child"
+          },
+          "securityLevel": {
+            "element": "security level",
+            "displayName": "隐私保护安全级别",
+            "description": "用户输入的隐私保护安全级别设置",
+            "color": "#A0522D",
+            "hoverColor": "#8B4513",
+            "cssClass": "highlight3",
+            "codeMirrorClass": "cm-highlight-key3",
+            "fontColor": "white",
+            "level": "child"
+          }
+        },
+        "grandchildren": {
+          "targetChildren": {
+            "valueAttr": {
+              "element": "valueAttr",
+              "displayName": "目标值属性",
+              "description": "目标值的属性设置",
+              "color": "#E0B0B0",
+              "hoverColor": "#CD5C5C",
+              "cssClass": "highlight1-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            },
+            "group": {
+              "element": "group",
+              "displayName": "目标组",
+              "description": "目标群体分组",
+              "color": "#E0B0B0",
+              "hoverColor": "#CD5C5C",
+              "cssClass": "highlight1-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            }
+          },
+          "securityLevelChildren": {
+            "privacyBudget": {
+              "element": "privacyBudget",
+              "displayName": "隐私预算",
+              "description": "隐私预算设置",
+              "color": "#DEB887",
+              "hoverColor": "#A0522D",
+              "cssClass": "highlight3-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            },
+            "attackSuccRate": {
+              "element": "attackSuccRate",
+              "displayName": "攻击成功率阈值",
+              "description": "隐私攻击成功率阈值设置",
+              "color": "#DEB887",
+              "hoverColor": "#A0522D",
+              "cssClass": "highlight3-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            }
+          }
+        }
+      }
+    },
+    "utility": {
+      "name": "效用需求系列",
+      "description": "用户输入的效用需求相关颜色",
+      "baseColor": "#006400",
+      "cssClass": "highlight-utility",
+      "hierarchy": {
+        "main": {
+          "element": "utility",
+          "displayName": "效用需求",
+          "description": "用户输入的数据效用设置",
+          "color": "#006400",
+          "hoverColor": "#004D00",
+          "cssClass": "highlight-utility",
+          "codeMirrorClass": "cm-highlight-utility",
+          "fontColor": "white",
+          "level": "main"
+        },
+        "children": {
+          "insight": {
+            "element": "insight",
+            "displayName": "数据见解",
+            "description": "用户关注的数据见解和分析结果",
+            "color": "#3CB371",
+            "hoverColor": "#2E8B57",
+            "cssClass": "highlight4",
+            "codeMirrorClass": "cm-highlight-key4",
+            "fontColor": "white",
+            "level": "child"
+          },
+          "weakeningEffect": {
+            "element": "weakening effect",
+            "displayName": "数据见解损失程度",
+            "description": "数据见解的损失程度评估",
+            "color": "#ADFF2F",
+            "hoverColor": "#9ACD32",
+            "cssClass": "highlight5",
+            "codeMirrorClass": "cm-highlight-key5",
+            "fontColor": "#333",
+            "level": "child"
+          }
+        },
+        "grandchildren": {
+          "insightChildren": {
+            "type": {
+              "element": "type",
+              "displayName": "见解类型",
+              "description": "数据见解的类型设置",
+              "color": "#90EE90",
+              "hoverColor": "#3CB371",
+              "cssClass": "highlight4-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            },
+            "range": {
+              "element": "range",
+              "displayName": "见解范围",
+              "description": "数据见解的范围设置",
+              "color": "#90EE90",
+              "hoverColor": "#3CB371",
+              "cssClass": "highlight4-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            },
+            "consistency": {
+              "element": "consistency",
+              "displayName": "一致性",
+              "description": "数据见解一致性设置",
+              "color": "#90EE90",
+              "hoverColor": "#3CB371",
+              "cssClass": "highlight4-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            },
+            "probability": {
+              "element": "probability",
+              "displayName": "概率阈值",
+              "description": "一致性概率阈值设置",
+              "color": "#90EE90",
+              "hoverColor": "#3CB371",
+              "cssClass": "highlight4-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            },
+            "threshold": {
+              "element": "threshold",
+              "displayName": "相似度阈值",
+              "description": "相似度阈值设置",
+              "color": "#90EE90",
+              "hoverColor": "#3CB371",
+              "cssClass": "highlight4-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            },
+            "valueAttr": {
+              "element": "valueAttr",
+              "displayName": "值属性",
+              "description": "见解值的属性设置",
+              "color": "#90EE90",
+              "hoverColor": "#3CB371",
+              "cssClass": "highlight4-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            }
+          },
+          "weakeningEffectChildren": {
+            "filterAttr": {
+              "element": "filterAttr",
+              "displayName": "过滤属性",
+              "description": "损失效果的过滤属性设置",
+              "color": "#F0FFF0",
+              "hoverColor": "#ADFF2F",
+              "cssClass": "highlight5-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            },
+            "filterValue": {
+              "element": "filterValue",
+              "displayName": "过滤值",
+              "description": "损失效果的过滤值设置",
+              "color": "#F0FFF0",
+              "hoverColor": "#ADFF2F",
+              "cssClass": "highlight5-sub",
+              "fontColor": "#333",
+              "level": "grandchild"
+            }
+          }
+        }
+      }
+    }
+  },
+  "cssVariables": {
+    "target-key": "#f1c40f",
+    "security-keys": "#9b59b6",
+    "insight-key": "#1abc9c",
+    "similarity-keys": "#45aaf2",
+    "target-key-hover": "#f39c12",
+    "security-keys-hover": "#8e44ad",
+    "insight-key-hover": "#16a085",
+    "similarity-keys-hover": "#3498db"
+  },
+  "introductionPanel": {
+    "title": "Introduction to Declaration Syntax for DP",
+    "structure": {
+      "privacy": {
+        "label": "privacy",
+        "color": "privacy-main",
+        "elements": [
+          {
+            "name": "target",
+            "color": "privacy-child",
+            "hoverText": "隐私保护目标群体 - 用户输入的隐私保护目标群体"
+          },
+          {
+            "name": "security level",
+            "color": "security-level-child",
+            "hoverText": "隐私保护安全级别 - 用户输入的隐私保护安全级别设置"
+          }
+        ]
+      },
+      "utility": {
+        "label": "utility",
+        "color": "utility-main",
+        "elements": [
+          {
+            "name": "insight",
+            "color": "insight-child",
+            "hoverText": "数据见解 - 用户关注的数据见解和分析结果"
+          },
+          {
+            "name": "weakening effect",
+            "color": "weakening-effect-child",
+            "hoverText": "数据见解损失程度 - 数据见解的损失程度评估"
+          }
+        ]
+      }
+    }
+  },
+  "jsonSchemaMapping": {
+    "target": {
+      "color": "target-key",
+      "type": "string",
+      "description": "Target declaration"
+    },
+    "level": {
+      "color": "security-keys",
+      "type": "string",
+      "description": "Security level declaration"
+    },
+    "privacyBudget": {
+      "color": "security-keys",
+      "type": "string",
+      "description": "Privacy budget declaration"
+    },
+    "attackSuccRate": {
+      "color": "security-keys",
+      "type": "string",
+      "description": "Privacy attack success rate threshold"
+    },
+    "insight": {
+      "color": "insight-key",
+      "type": "object",
+      "description": "Insight declaration"
+    },
+    "consistency": {
+      "color": "similarity-keys",
+      "type": "string",
+      "description": "Insight consistency"
+    },
+    "similarity": {
+      "color": "similarity-keys",
+      "type": "string",
+      "description": "Insight similarity"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+Counterbalance
+=============
+
+This repository contains the public research artifact for Counterbalance.
+Unless otherwise noted, project-specific code is distributed under the MIT
+License in `LICENSE`.
+
+Third-party and Derived Components
+----------------------------------
+
+`DecisionTree/dpcomp_core/` includes differential privacy algorithm utilities
+and reference implementations used by the decision-tree experiments.
+
+`DecisionTree/dpcomp_core/algorithm/thirdparty/` contains code incorporated
+from the original authors of several algorithms. The local README in that
+directory lists references and upstream code links for PHP, EFPA, and
+StructureFirst-style histogram publication implementations.
+
+The MIT license for Counterbalance does not replace license terms or citation
+requirements attached to third-party code. Keep upstream notices and cite the
+corresponding papers when using those implementations.
+
+Data and Experiment Outputs
+---------------------------
+
+Large generated experiment data, plots, and ZIP archives are excluded from the
+Git repository. The frontend includes compact demo JSON files under
+`DP-Declaration-Editor/app/data/dt_data/`. Full experiment data should be
+distributed through GitHub Releases or an external archival data service.

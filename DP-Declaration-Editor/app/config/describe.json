@@ -1,0 +1,212 @@
+{
+  "formFields": [
+    {
+      "id": "Target",
+      "label": "Target",
+      "type": "object",
+      "description": "Privacy protection target configuration with required attribute and optional group filters",
+      "fields": [
+        {
+          "name": "attr",
+          "type": "select",
+          "required": true,
+          "description": "The primary data field to apply privacy protection",
+          "placeholder": "Select a chart field",
+          "default": "",
+          "options": ["xAxisName", "yAxisName", "seriesName"]
+        },
+        {
+          "name": "group",
+          "type": "array",
+          "required": false,
+          "description": "Optional grouping conditions for more granular privacy protection",
+          "default": [],
+          "fields": [
+            {
+              "name": "filterAttr",
+              "type": "string",
+              "required": true,
+              "description": "Attribute name for filtering",
+              "placeholder": "Attribute name"
+            },
+            {
+              "name": "filterValue",
+              "type": "string",
+              "required": true,
+              "description": "Value for the filter attribute",
+              "placeholder": "Filter value"
+            }
+          ]
+        }
+      ],
+      "hint": {
+        "title": "Target",
+        "content": "Privacy protection target configuration<br><br><strong>Required field:</strong><br>• <code>attr</code>: Select the primary chart field to protect<br>&nbsp;&nbsp;<strong>Options:</strong> xAxisName | yAxisName | seriesName<br><br><strong>Optional grouping:</strong><br>• <code>group</code>: Array of filter conditions for granular protection<br>&nbsp;&nbsp;• Each group contains <code>filterAttr</code> and <code>filterValue</code><br>&nbsp;&nbsp;• <code>filterAttr</code>: Attribute name to filter by<br>&nbsp;&nbsp;• <code>filterValue</code>: Specific value for the filter"
+      }
+    },
+    {
+      "id": "Securitylevel",
+      "label": "Security level",
+      "type": "object",
+      "description": "Security level configuration with three types of settings",
+      "hint": {
+        "title": "Security level",
+        "content": "Security level configuration with three types of settings:<br><br><strong>Type1: Directly enter security colloquial values</strong><br>• <code>level</code>: \"low/medium/high\" (Defaults to high)<br>&nbsp;&nbsp;low: 1.0, medium: 0.5, high: 0.1<br><br><strong>Type2: Privacy budget</strong><br>• <code>privacyBudget</code>: \"low/medium/high\" | number (Defaults to low)<br>&nbsp;&nbsp;low: 0.1, medium: 0.5, high: 1.0<br><br><strong>Type3: Privacy attack success rate threshold</strong><br>• <code>attackSuccRate</code>: \"low/medium/high\" | probabilityStr<br>&nbsp;&nbsp;low: \"51%\", medium: \"56%\", high: \"62%\""
+      },
+      "fields": [
+        {
+          "name": "level",
+          "type": "select",
+          "options": ["low", "medium", "high", ""],
+          "default": "",
+          "description": "Colloquial value to privacy budget value",
+          "mapping": {
+            "low": 1.0,
+            "medium": 0.5,
+            "high": 0.1
+          }
+        },
+        {
+          "name": "privacyBudget",
+          "type": "select",
+          "options": ["low", "medium", "high", ""],
+          "default": "",
+          "description": "Colloquial value to privacy budget value",
+          "mapping": {
+            "low": 0.1,
+            "medium": 0.5,
+            "high": 1.0
+          }
+        },
+        {
+          "name": "attackSuccRate",
+          "type": "select",
+          "options": ["low", "medium", "high", ""],
+          "default": "",
+          "description": "Colloquial value to attack success rate threshold",
+          "mapping": {
+            "low": "51%",
+            "medium": "56%",
+            "high": "62%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Insight",
+      "label": "Insight",
+      "type": "object",
+      "description": "Data insight configuration with required type and attribute, optional range filters",
+      "hint": {
+        "title": "Insight",
+        "content": "Data insight configuration for statistical analysis<br><br><strong>Required fields:</strong><br>• <code>type</code>: Select the insight analysis type<br>&nbsp;&nbsp;<strong>Identity insights:</strong> maxID | minID | outliersID | clustersID<br>&nbsp;&nbsp;<strong>Distribution insights:</strong> skewness | discreteness | heavyTailedness<br>&nbsp;&nbsp;<strong>Value insights:</strong> maximum | minimum | outliersV | rank<br>&nbsp;&nbsp;<strong>Outline insights:</strong> outlineL1 | outlineL2<br><br>• <code>attr</code>: Attribute name to analyze (required)<br><br><strong>Optional filtering:</strong><br>• <code>range</code>: Array of conditions to focus analysis on data subsets<br>&nbsp;&nbsp;• Each range contains <code>filterAttr</code> and <code>filterValue</code><br>&nbsp;&nbsp;• <code>filterAttr</code>: Attribute to filter by<br>&nbsp;&nbsp;• <code>filterValue</code>: Specific value for filtering"
+      },
+      "fields": [
+        {
+          "name": "type",
+          "type": "select",
+          "required": true,
+          "description": "The type of statistical insight to analyze",
+          "placeholder": "Select insight type",
+          "default": "",
+          "options": [
+            "maxID",
+            "minID",
+            "outliersID",
+            "skewness",
+            "discreteness",
+            "heavyTailedness",
+            "rank",
+            "maximum",
+            "minimum",
+            "outliersV",
+            "clustersID",
+            "outlineL1",
+            "outlineL2"
+          ]
+        },
+        {
+          "name": "attr",
+          "type": "string",
+          "required": true,
+          "description": "The attribute name to apply the insight analysis",
+          "placeholder": "Enter attribute name",
+          "default": ""
+        },
+        {
+          "name": "range",
+          "type": "array",
+          "required": false,
+          "description": "Optional range conditions to focus insight analysis on specific data subsets",
+          "default": [],
+          "fields": [
+            {
+              "name": "filterAttr",
+              "type": "string",
+              "required": true,
+              "description": "Attribute name for filtering",
+              "placeholder": "Attribute name"
+            },
+            {
+              "name": "filterValue",
+              "type": "string",
+              "required": true,
+              "description": "Value for the filter attribute",
+              "placeholder": "Filter value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WeakeningEffect",
+      "label": "Weakening effect",
+      "type": "object",
+      "description": "Weakening effect configuration with two types of settings",
+      "hint": {
+        "title": "Weakening effect",
+        "content": "Weakening effect configuration with two types of settings:<br><br><strong>Type1: Insight consistency. Set the lower bound of the probability of changes within a certain threshold.</strong><br>• <code>probability</code>: \"low/medium/high\" | percentStr | \"\" (Default to high)<br>&nbsp;&nbsp;low: \"20%\", medium: \"40%\", high: \"60%\"<br>• <code>threshold</code>: \"identity change\" | \"50%\" (Default setting varies by insight type)<br><br><strong>Type2: Insight similarity. Set the upper limit for the average value perturbation of insights.</strong><br>• <code>similarity</code>: \"low/medium/high\" | number | percentStr | \"\" (Defaults to high)<br>&nbsp;&nbsp;low: \"60%\", medium: \"40%\", high: \"20%\""
+      },
+      "fields": [
+        {
+          "name": "consistency",
+          "type": "object",
+          "description": "Insight consistency settings",
+          "fields": [
+            {
+              "name": "probability",
+              "type": "select",
+              "options": ["low", "medium", "high", ""],
+              "default": "",
+              "description": "Colloquial value to insight consistent probability lower bound",
+              "mapping": {
+                "low": "20%",
+                "medium": "40%",
+                "high": "60%"
+              }
+            },
+            {
+              "name": "threshold",
+              "type": "select",
+              "options": ["identity change", "50%"],
+              "description": "Threshold for consistency check",
+              "default": "identity change"
+            }
+          ]
+        },
+        {
+          "name": "similarity",
+          "type": "select",
+          "options": ["low", "medium", "high", ""],
+          "default": "",
+          "description": "Colloquial value to insight similarity",
+          "mapping": {
+            "low": "60%",
+            "medium": "40%",
+            "high": "20%"
+          }
+        }
+      ]
+    }
+  ]
+}
